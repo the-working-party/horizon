@@ -309,6 +309,223 @@ Structure your documentation to support future automated extraction:
 - Keep components loosely coupled
 - Pass data through attributes or properties
 
+## Adding New Blocks
+
+### Block Types Overview
+
+1. **Section Blocks** - Used within sections, defined in section schemas
+2. **Static Blocks** - Permanent blocks that can't be removed/reordered
+3. **App Blocks** - Created by apps (not covered here)
+
+### Creating a New Block
+
+#### 1. Define Block Schema
+
+Add to the section's schema where the block will be used:
+
+```json
+{
+  "blocks": [
+    {
+      "type": "product_card",
+      "name": "Product card",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_vendor",
+          "label": "Show vendor",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "image_ratio",
+          "label": "Image ratio",
+          "options": [
+            {
+              "value": "portrait",
+              "label": "Portrait"
+            },
+            {
+              "value": "square",
+              "label": "Square"
+            }
+          ],
+          "default": "portrait"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### 2. Create Block Liquid File
+
+Create file in `/blocks/` directory with underscore prefix:
+
+```liquid
+{%- doc -%}
+  Product card block for displaying a single product.
+  
+  This block renders a product with customizable display options
+  including vendor visibility and image aspect ratio.
+  
+  @param {object} block - The block object from section schema
+  @param {string} block.id - Unique block identifier
+  @param {object} block.settings - Block configuration settings
+  @param {object} block.settings.product - Selected product to display
+  @param {boolean} block.settings.show_vendor - Whether to show product vendor
+  @param {string} block.settings.image_ratio - Image aspect ratio (portrait/square)
+  
+  @example
+  {% render 'block', type: 'product_card', block: block %}
+  
+  @since 3.0.0
+  @see 'product-card'
+{%- enddoc -%}
+
+{% liquid
+  assign product = block.settings.product
+  assign show_vendor = block.settings.show_vendor
+  assign image_ratio = block.settings.image_ratio
+  
+  # Default to placeholder if no product selected
+  if product == blank
+    assign product = null
+  endif
+%}
+
+<div class="block-product-card" {{ block.shopify_attributes }}>
+  {% render 'product-card',
+    product: product,
+    show_vendor: show_vendor,
+    featured_media_aspect_ratio: image_ratio,
+    block: block
+  %}
+</div>
+```
+
+#### 3. Block Targeting and Placement
+
+Use `target` to control where blocks can be added:
+
+```json
+{
+  "target": "section",
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Announcement",
+      "target": ["header", "div.announcements"]
+    }
+  ]
+}
+```
+
+Target options:
+- `"section"` - Can be added anywhere in the section (default)
+- `["header", "footer"]` - Only in header or footer elements
+- `["div.content", "aside"]` - Only in divs with class "content" or aside elements
+
+#### 4. Static Blocks
+
+For blocks that should always be present:
+
+```json
+{
+  "blocks": [
+    {
+      "type": "collection_title",
+      "name": "Collection title",
+      "limit": 1,
+      "static": true
+    }
+  ]
+}
+```
+
+Static blocks:
+- Cannot be removed or reordered by merchants
+- Always render in their defined position
+- Useful for essential structural elements
+
+#### 5. Dynamic Sources
+
+Enable dynamic data binding in block settings:
+
+```json
+{
+  "type": "text",
+  "id": "heading",
+  "label": "Heading",
+  "default": "Featured Product"
+}
+```
+
+This automatically supports dynamic sources when available for the resource type.
+
+#### 6. Block JavaScript
+
+If the block needs JavaScript functionality:
+
+```javascript
+/**
+ * Product card block interactive features.
+ *
+ * @extends {Component<ProductCardBlockRefs>}
+ */
+class ProductCardBlock extends Component {
+  connectedCallback() {
+    super.connectedCallback();
+    // Block-specific initialization
+  }
+}
+
+customElements.define('product-card-block', ProductCardBlock);
+```
+
+### Block Development Checklist
+
+- [ ] Block schema defined in parent section
+- [ ] Liquid file created in `/blocks/` with underscore prefix
+- [ ] Comprehensive doc tag with all parameters
+- [ ] Proper block.shopify_attributes inclusion
+- [ ] Target restrictions defined if needed
+- [ ] Static block setting if applicable
+- [ ] JavaScript component if interactive
+- [ ] Tested in theme editor
+- [ ] Verified with different settings combinations
+- [ ] Responsive design implemented
+- [ ] Accessibility requirements met
+
+### Best Practices
+
+1. **Naming Conventions**:
+   - Block type: `snake_case` (e.g., `product_card`)
+   - Block file: `_kebab-case.liquid` (e.g., `_product-card.liquid`)
+   - Block name: Title case in schema (e.g., "Product card")
+
+2. **Reusability**:
+   - Create blocks that can work in multiple sections
+   - Use consistent settings across similar blocks
+   - Leverage existing snippets and components
+
+3. **Performance**:
+   - Lazy load images and media
+   - Minimize JavaScript initialization
+   - Use CSS for animations when possible
+
+4. **Merchant Experience**:
+   - Clear, descriptive setting labels
+   - Sensible defaults
+   - Helpful info text for complex settings
+   - Logical setting organization
+
 ## Performance Guidelines
 
 1. **Lazy Loading**
