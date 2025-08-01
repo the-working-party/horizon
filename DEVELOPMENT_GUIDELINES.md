@@ -564,6 +564,25 @@ customElements.define('product-card-block', ProductCardBlock);
 - Create feature branches from `main`
 - Pull latest changes regularly
 
+## Code Formatting
+
+### Prettier for Liquid
+The project uses [@shopify/prettier-plugin-liquid](https://github.com/Shopify/theme-tools/tree/main/packages/prettier-plugin-liquid) for consistent Liquid formatting.
+
+To format files:
+```bash
+# Format all Liquid files
+npx prettier --write "**/*.liquid"
+
+# Check formatting without writing
+npx prettier --check "**/*.liquid"
+
+# Format specific file
+npx prettier --write sections/header.liquid
+```
+
+Configure your editor to format on save for the best experience.
+
 ## Accessibility
 
 - Semantic HTML structure

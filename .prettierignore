@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+.next/
+
+# Shopify
+.shopify/
+
+# Config
+config/settings_data.json
+
+# OS files
+.DS_Store
+
+# Git
+.git/
+
+# Editor
+.vscode/
+.idea/
