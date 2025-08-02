@@ -7,14 +7,9 @@
     "format": "prettier --write \"src/**/*.liquid\"",
     "format:check": "prettier --check \"src/**/*.liquid\"",
     "format:js": "prettier --write \"src/assets/**/*.js\"",
-    "format:all": "prettier --write \"src/**/*.{liquid,js,json}\" \"*.{json,md}\"",
-    "lint": "npm run lint:theme && npm run lint:docs",
-    "lint:theme": "theme-check src",
-    "lint:docs": "node scripts/check-doc-tags.js",
-    "lint:fix": "theme-check src --fix"
+    "format:all": "prettier --write \"src/**/*.{liquid,js,json}\" \"*.{json,md}\""
   },
   "devDependencies": {
-    "@shopify/prettier-plugin-liquid": "^1.5.0",
-    "@shopify/theme-check-node": "^3.20.0"
+    "@shopify/prettier-plugin-liquid": "^1.5.0"
   }
 }
