@@ -103,7 +103,7 @@ class MyComponent extends Component {
 
 ### Documentation with Doc Tags
 
-Every Liquid snippet, section, and significant code block MUST include documentation using the `{% doc %}` tag. This enables automatic documentation generation and improves code maintainability.
+Every Liquid snippet and block file MUST include documentation using the `{% doc %}` tag. This enables automatic documentation generation and improves code maintainability. Sections and other Liquid files SHOULD include doc tags when they contain complex logic or reusable patterns.
 
 #### Basic Structure
 ```liquid
@@ -607,7 +607,7 @@ Configure your editor to format on save for the best experience.
 
 Before submitting code:
 - [ ] Follows JavaScript type annotations
-- [ ] Includes comprehensive Liquid doc tags for all snippets/sections
+- [ ] Includes comprehensive Liquid doc tags for all snippets and blocks
 - [ ] Doc tags include all parameters with types
 - [ ] Doc tags include examples where applicable
 - [ ] CSS uses custom properties
