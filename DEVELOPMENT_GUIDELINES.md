@@ -569,7 +569,7 @@ customElements.define('product-card-block', ProductCardBlock);
 - Create feature branches from `main`
 - Pull latest changes regularly
 
-## Code Formatting
+## Code Formatting & Linting
 
 ### Prettier for Liquid
 The project uses [@shopify/prettier-plugin-liquid](https://github.com/Shopify/theme-tools/tree/main/packages/prettier-plugin-liquid) for consistent Liquid formatting.
@@ -577,16 +577,60 @@ The project uses [@shopify/prettier-plugin-liquid](https://github.com/Shopify/th
 To format files:
 ```bash
 # Format all Liquid files
-npx prettier --write "src/**/*.liquid"
+npm run format
 
 # Check formatting without writing
-npx prettier --check "src/**/*.liquid"
+npm run format:check
 
-# Format specific file
-npx prettier --write src/sections/header.liquid
+# Format JavaScript files
+npm run format:js
+
+# Format all files
+npm run format:all
 ```
 
-Configure your editor to format on save for the best experience.
+### Linting
+
+The project uses two linting tools:
+1. **Theme Check** - Shopify's official theme linter
+2. **Custom Doc Tag Checker** - Ensures snippets and blocks have documentation
+
+Run linting:
+```bash
+# Run all linters
+npm run lint
+
+# Run Theme Check only
+npm run lint:theme
+
+# Run doc tag checker only
+npm run lint:docs
+
+# Auto-fix Theme Check issues
+npm run lint:fix
+```
+
+#### Doc Tag Validation
+The custom doc tag checker (`scripts/check-doc-tags.js`) ensures:
+- All files in `src/snippets/` have `{% doc %}` tags
+- All files in `src/blocks/` have `{% doc %}` tags
+- Doc tags follow the proper format
+
+#### Theme Check Configuration
+Theme Check is configured in `.theme-check.yml` to:
+- Enforce Shopify best practices
+- Check for performance issues
+- Validate Liquid syntax
+- Ensure proper schema structure
+
+### Pre-commit Workflow
+Before committing:
+1. Run `npm run format:all` to format code
+2. Run `npm run lint` to check for issues
+3. Fix any reported problems
+4. Run tests if applicable
+
+Configure your editor to format on save and show linting errors inline for the best experience.
 
 ## Accessibility
 

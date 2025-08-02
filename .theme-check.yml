@@ -1,0 +1,59 @@
+# Theme Check Configuration
+# https://github.com/Shopify/theme-check/blob/main/docs/config.md
+
+extends: :theme_app_extension
+
+# Disable checks that conflict with our guidelines
+DisabledChecks:
+  - CommentFormSettings # We use doc tags instead
+
+# Enable additional checks
+EnabledChecks:
+  - ValidHTMLTranslation
+  - ValidSchema
+  - ValidJson
+  - MatchingTranslations
+  - TranslationKeyExists
+  - UnusedAssign
+  - RequiredLayoutObject
+  - UnknownFilter
+  - DeprecatedFilter
+  - ParserBlockingScript
+  - RemoteAsset
+
+# Ignore specific files
+IgnoreFiles:
+  - src/config/settings_data.json
+
+# Custom configurations
+ContentForHeaderModification:
+  enabled: true
+
+LiquidTag:
+  enabled: true
+  min_consecutive_statements: 5
+
+NestedSnippet:
+  enabled: true
+  max_nesting_level: 3
+
+RequiredDirectories:
+  enabled: true
+
+SpaceInsideBraces:
+  enabled: true
+
+TemplateLength:
+  enabled: true
+  max_length: 600
+
+UnusedSnippet:
+  enabled: true
+
+AssetSizeCSS:
+  enabled: true
+  threshold_in_bytes: 100_000
+
+AssetSizeJavaScript:
+  enabled: true
+  threshold_in_bytes: 100_000
