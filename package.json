@@ -4,10 +4,10 @@
   "description": "Horizon Shopify Theme",
   "private": true,
   "scripts": {
-    "format": "prettier --write \"**/*.liquid\"",
-    "format:check": "prettier --check \"**/*.liquid\"",
-    "format:js": "prettier --write \"assets/**/*.js\"",
-    "format:all": "prettier --write \"**/*.{liquid,js,json,md}\""
+    "format": "prettier --write \"src/**/*.liquid\"",
+    "format:check": "prettier --check \"src/**/*.liquid\"",
+    "format:js": "prettier --write \"src/assets/**/*.js\"",
+    "format:all": "prettier --write \"src/**/*.{liquid,js,json}\" \"*.{json,md}\""
   },
   "devDependencies": {
     "@shopify/prettier-plugin-liquid": "^1.5.0"

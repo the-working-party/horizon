@@ -15,14 +15,19 @@ This document outlines the coding standards and development practices for the Ho
 
 ```
 horizon/
-├── assets/          # JavaScript, CSS, and type definitions
-├── blocks/          # Reusable Liquid block components
-├── config/          # Theme settings and configuration
-├── layout/          # Theme layouts
-├── locales/         # Internationalization files
-├── sections/        # Page sections
-├── snippets/        # Reusable Liquid snippets
-└── templates/       # Page templates
+├── src/                    # All theme source files
+│   ├── assets/            # JavaScript, CSS, and type definitions
+│   ├── blocks/            # Reusable Liquid block components
+│   ├── config/            # Theme settings and configuration
+│   ├── layout/            # Theme layouts
+│   ├── locales/           # Internationalization files
+│   ├── sections/          # Page sections
+│   ├── snippets/          # Reusable Liquid snippets
+│   └── templates/         # Page templates
+├── DEVELOPMENT_GUIDELINES.md
+├── README.md
+├── package.json
+└── release-notes.md
 ```
 
 ## JavaScript Guidelines
@@ -366,7 +371,7 @@ Add to the section's schema where the block will be used:
 
 #### 2. Create Block Liquid File
 
-Create file in `/blocks/` directory with underscore prefix:
+Create file in `/src/blocks/` directory with underscore prefix:
 
 ```liquid
 {%- doc -%}
@@ -492,7 +497,7 @@ customElements.define('product-card-block', ProductCardBlock);
 ### Block Development Checklist
 
 - [ ] Block schema defined in parent section
-- [ ] Liquid file created in `/blocks/` with underscore prefix
+- [ ] Liquid file created in `/src/blocks/` with underscore prefix
 - [ ] Comprehensive doc tag with all parameters
 - [ ] Proper block.shopify_attributes inclusion
 - [ ] Target restrictions defined if needed
@@ -572,13 +577,13 @@ The project uses [@shopify/prettier-plugin-liquid](https://github.com/Shopify/th
 To format files:
 ```bash
 # Format all Liquid files
-npx prettier --write "**/*.liquid"
+npx prettier --write "src/**/*.liquid"
 
 # Check formatting without writing
-npx prettier --check "**/*.liquid"
+npx prettier --check "src/**/*.liquid"
 
 # Format specific file
-npx prettier --write sections/header.liquid
+npx prettier --write src/sections/header.liquid
 ```
 
 Configure your editor to format on save for the best experience.

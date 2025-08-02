@@ -10,7 +10,7 @@ build/
 .shopify/
 
 # Config
-config/settings_data.json
+src/config/settings_data.json
 
 # OS files
 .DS_Store
