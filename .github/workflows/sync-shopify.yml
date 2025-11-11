@@ -1,0 +1,15 @@
+name: 🔄 Sync from Shopify & Create PR
+run-name: "Sync from Shopify (who: @${{ github.actor }})"
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: sync-from-shopify
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    name: 🔄 Sync from Shopify
+    uses: the-working-party/shopify-workflow-templates/.github/workflows/base-sync-shopify.yml@v1
+    secrets: inherit

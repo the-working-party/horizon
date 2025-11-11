@@ -1,0 +1,23 @@
+{
+  "commands": {
+    "install": "npm ci",
+    "build": "npm run build",
+    "lint": "npm run lint",
+    "stylelint": "npm run stylelint",
+    "test": "npm test",
+    "type-check": "npm run type-check"
+  },
+  "settings": {
+    "shopify-theme-path": ".",
+    "build-path": "dist",
+    "theme-name-prefix": "TWP",
+    "node-version-file": ".nvmrc",
+    "skip-theming-check": false,
+    "release-branch-pattern": "release/**",
+    "ignore-build-assets": false,
+    "e2e-testing": false
+  },
+  "notifications": {
+    "slack-channel-id": ""
+  }
+}
