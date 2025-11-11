@@ -1,0 +1,38 @@
+###
+# This workflow is used to deploy a production theme to Shopify stores
+# It is triggered when a release is published
+# It will deploy a production theme with the name `TWP Dev Release v0.0.0`
+###
+name: 🚀 Automatic Production
+run-name: "Production (what: ${{ github.event_name }}) (where: ${{ github.ref_name }}) (who: @${{ github.actor }})"
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - ".github/**"
+      - "PULL_REQUEST_TEMPLATE.md"
+      - "pull_request_template.md"
+      - "docs/PULL_REQUEST_TEMPLATE.md"
+
+concurrency:
+  group: production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    # Skip the deploy if the commit message or PR title contains [skip-ci]
+    if: |
+      !(
+        contains(github.event.head_commit.message, '[skip-ci]') ||
+        (github.event_name == 'pull_request' && contains(github.event.pull_request.title, '[skip-ci]'))
+      )
+    name: 🛍️ Deploy to Shopify
+    uses: the-working-party/shopify-workflow-templates/.github/workflows/base-shopify-deploy.yml@v1
+    secrets: inherit
+    with:
+      task-id: ""
+      is-production: true
+      is-manual: false
+      skip-live-check: false

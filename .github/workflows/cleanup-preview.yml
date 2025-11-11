@@ -1,0 +1,13 @@
+name: 🗑️ Cleanup Preview
+run-name: "Cleanup: (what: ${{ github.event_name }}) (where: ${{ github.ref_name }}) (who: @${{ github.actor }})"
+
+on:
+  pull_request:
+    types:
+      - closed
+
+jobs:
+  cleanup:
+    name: 🗑️ Cleanup Preview
+    uses: the-working-party/shopify-workflow-templates/.github/workflows/base-cleanup-preview.yml@v1
+    secrets: inherit
