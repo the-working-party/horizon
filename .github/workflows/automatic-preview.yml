@@ -1,0 +1,49 @@
+###
+# This workflow is used to deploy a preview theme to Shopify stores
+# It is triggered when a PR is opened or edited
+# It will deploy a preview theme with the name `TWP Dev DLVR-0000`
+# It will also delete the preview theme when the PR is closed
+###
+name: 🎛️ Automatic Preview
+run-name: "Preview (what: ${{ github.event_name }}) (where: ${{ github.head_ref }}) (who: @${{ github.actor }})"
+
+on:
+  pull_request:
+    branches:
+      - main
+      - release/*
+      - feat/*
+      - fix/*
+    types:
+      - opened
+      - reopened
+      - edited
+      - synchronize
+      - ready_for_review
+
+concurrency:
+  group: preview-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  pr_title_checks:
+    name: 🔍 PR Title Checks
+    uses: the-working-party/shopify-workflow-templates/.github/workflows/base-pr-title-lint.yml@v1
+    secrets: inherit
+
+  deploy:
+    # Skip the deploy if the commit message or PR title contains [skip-ci]
+    if: |
+      !(
+        contains(github.event.head_commit.message, '[skip-ci]') ||
+        (github.event_name == 'pull_request' && contains(github.event.pull_request.title, '[skip-ci]'))
+      )
+    needs: [pr_title_checks]
+    name: 🛍️ Deploy to Shopify
+    uses: the-working-party/shopify-workflow-templates/.github/workflows/base-shopify-deploy.yml@v1
+    secrets: inherit
+    with:
+      task-id: ${{ needs.pr_title_checks.outputs.taskId || github.event.number }}
+      is-production: false
+      is-manual: false
+      skip-live-check: false

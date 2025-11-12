@@ -1,0 +1,25 @@
+###
+# This workflow is used to manually trigger a workflow
+# It is triggered when a workflow_dispatch event is received
+# It enables us to manually trigger a workflow from the GitHub UI, to test the workflow locally or to rollback to a previous release
+###
+name: 🔫 Manual Trigger
+run-name: "Manual: (what: ${{ github.event_name }}) (where: ${{ github.ref_name }}) (who: @${{ github.actor }})"
+
+on:
+  workflow_dispatch:
+    inputs:
+      skip-live-check:
+        description: "Skip the live check"
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  deploy:
+    name: 🛍️ Deploy to Shopify
+    uses: the-working-party/shopify-workflow-templates/.github/workflows/base-manual-trigger.yml@v1
+    secrets: inherit
+    with:
+      skip-live-check: ${{ inputs.skip-live-check }}
+      is-production: ${{ github.ref_name == 'main' }}

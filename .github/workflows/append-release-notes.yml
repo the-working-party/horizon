@@ -1,0 +1,28 @@
+name: 📕 Append Release Notes
+run-name: "Release Notes (what: ${{ github.event_name }}) (where: ${{ github.ref_name }}) (who: @${{ github.actor }})"
+
+on:
+  pull_request:
+    types:
+      - closed
+    branches:
+      - "release/**"
+
+jobs:
+  config:
+    name: 📦 Read Workflow Config
+    runs-on: ubuntu-latest
+    outputs:
+      config: ${{ steps.read-config.outputs.config }}
+    steps:
+      - name: Read workflow config
+        id: read-config
+        uses: the-working-party/shopify-workflow-templates/.github/actions/read-workflow-config@v1
+
+  append:
+    needs: [config]
+    name: 📕 Append Release Notes
+    uses: the-working-party/shopify-workflow-templates/.github/workflows/base-release-notes.yml@v1
+    secrets: inherit
+    with:
+      release-branch-pattern: ${{ fromJSON(needs.config.outputs.config).settings['release-branch-pattern'] || 'release/**' }}
